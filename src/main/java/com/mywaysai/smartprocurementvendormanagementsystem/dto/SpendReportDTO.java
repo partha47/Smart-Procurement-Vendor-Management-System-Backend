@@ -6,12 +6,12 @@ public class SpendReportDTO {
     private String orderDate;
     private String vendorName;
     private String poStatus;
-    private String invoiceNumber;   // from Invoice table
-    private double invoiceAmount;   // from Invoice table
-    private double paidAmount;      // from Payment table
-    private String paymentMode;     // from Payment table
-    private String paymentStatus;   // from Payment table
-    private String paymentDate;     // from Payment table
+    private String invoiceNumber;
+    private double invoiceAmount;
+    private double paidAmount;
+    private String paymentMode;
+    private String paymentStatus;
+    private String paymentDate;
 
 
     public Long getPoId() { return poId; }

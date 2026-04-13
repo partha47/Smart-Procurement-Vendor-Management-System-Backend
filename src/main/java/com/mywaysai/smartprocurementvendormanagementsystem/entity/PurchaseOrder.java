@@ -18,7 +18,7 @@ public class PurchaseOrder {
     private String poNumber;
     private String status;
     private LocalDate orderDate;
-    private Double totalAmount;   // ✅ important (used in service)
+    private Double totalAmount;
 
     @ManyToOne
     @JoinColumn(name = "vendor_id")

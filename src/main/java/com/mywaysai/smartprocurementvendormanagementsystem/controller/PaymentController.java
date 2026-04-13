@@ -36,7 +36,7 @@ public class PaymentController {
 
         Payment payment = new Payment();
         payment.setInvoice(invoice);
-        payment.setPaidAmount(request.getPaidAmount()); // ✅ FIXED
+        payment.setPaidAmount(request.getPaidAmount());
         payment.setPaymentDate(request.getPaymentDate());
         payment.setPaymentMode(request.getPaymentMode());
         payment.setStatus(request.getStatus());
