@@ -18,4 +18,6 @@ public interface RequisitionService {
     void delete(Long id);
 
     List<Requisition> getByStatus(String pending);
+
+    
 }

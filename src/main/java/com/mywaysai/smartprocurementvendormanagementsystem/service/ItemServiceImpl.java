@@ -15,13 +15,38 @@ public class ItemServiceImpl implements ItemService {
 
     private final ItemRepository repository;
 
-    public Item add(Item item){
-
-    // item.setUnitPrice(((item.getUnitPrice())));
+    // CREATE
+    @Override
+    public Item add(Item item) {
         return repository.save(item);
     }
 
-    public List<Item> list(){
+    // READ ALL
+    @Override
+    public List<Item> list() {
         return repository.findAll();
+    }
+
+    // READ BY ID
+    @Override
+    public Item getById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Item not found: " + id));
+    }
+
+    // UPDATE
+    @Override
+    public Item update(Long id, Item updated) {
+        Item existing = getById(id);
+        existing.setItemName(updated.getItemName());
+        existing.setCategory(updated.getCategory());
+        existing.setUnitPrice(updated.getUnitPrice());
+        return repository.save(existing);
+    }
+
+    // DELETE
+    @Override
+    public void delete(Long id) {
+        repository.deleteById(id);
     }
 }

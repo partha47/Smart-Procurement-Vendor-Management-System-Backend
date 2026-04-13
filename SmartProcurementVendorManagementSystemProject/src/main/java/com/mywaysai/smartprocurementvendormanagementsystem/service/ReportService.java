@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.mywaysai.smartprocurementvendormanagementsystem.entity.PurchaseOrder;
-import com.mywaysai.smartprocurementvendormanagementsystem.repository.PurchaseOrderRepository;
 
 import lombok.RequiredArgsConstructor;
 

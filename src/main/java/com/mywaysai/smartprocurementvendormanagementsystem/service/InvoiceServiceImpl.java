@@ -1,25 +1,17 @@
 package com.mywaysai.smartprocurementvendormanagementsystem.service;
 
-import com.mywaysai.smartprocurementvendormanagementsystem.entity.PurchaseOrder;
-import com.mywaysai.smartprocurementvendormanagementsystem.repository.PurchaseOrderRepository;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.mywaysai.smartprocurementvendormanagementsystem.entity.Invoice;
+import com.mywaysai.smartprocurementvendormanagementsystem.entity.PurchaseOrder;
 import com.mywaysai.smartprocurementvendormanagementsystem.repository.InvoiceRepository;
-
-import java.util.List;
+import com.mywaysai.smartprocurementvendormanagementsystem.repository.PurchaseOrderRepository;
 
 @Service
-//@RequiredArgsConstructor
 public class InvoiceServiceImpl implements InvoiceService {
 
-   // private final InvoiceRepository repository;
-
-//    public Invoice create(Invoice invoice) {
-//        return
-//        repository.save(invoice);
-//
-//    }
     private final InvoiceRepository invoiceRepository;
     private final PurchaseOrderRepository poRepository;
 
@@ -29,6 +21,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         this.poRepository = poRepository;
     }
 
+    // CREATE
     public Invoice create(Invoice request) {
 
         if (request.getPurchaseOrder() == null ||
@@ -48,36 +41,30 @@ public class InvoiceServiceImpl implements InvoiceService {
         return invoiceRepository.save(invoice);
     }
 
-
+    // READ ALL
     public List<Invoice> getAll() {
         return invoiceRepository.findAll();
     }
 
+    // READ BY ID
     public Invoice getById(Long id) {
         return invoiceRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Invoice not found"));
     }
 
-//    @Override
-//    public Invoice create(Invoice invoice) {
-//        return null;
-//    }
-
-
-
-    public Invoice update(Long id,Invoice invoice){
+    // UPDATE
+    public Invoice update(Long id, Invoice invoice) {
 
         Invoice existing = invoiceRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Invoice not found"));
 
         existing.setAmount(invoice.getAmount());
-      //  existing.set(invoice.get);
 
         return invoiceRepository.save(existing);
     }
 
-    public void delete(Long id){
+    // DELETE
+    public void delete(Long id) {
         invoiceRepository.deleteById(id);
     }
 }
-

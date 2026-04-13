@@ -7,7 +7,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Getter @Setter
+@Getter
+@Setter
 public class PurchaseOrder {
 
     @Id
@@ -17,30 +18,13 @@ public class PurchaseOrder {
     private String poNumber;
     private String status;
     private LocalDate orderDate;
+    private Double totalAmount;   // ✅ important (used in service)
 
     @ManyToOne
+    @JoinColumn(name = "vendor_id")
     private Vendor vendor;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    // ADD THIS
     @ManyToOne
     @JoinColumn(name = "requisition_id")
     private Requisition requisition;
 }
-
